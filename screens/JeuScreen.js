@@ -44,9 +44,7 @@ export default function JeuScreen({ theme, onTerminer, onQuitter }) {
     const [partie, setPartie] = useState(0);             // compteur : relance le chargement
 
     // ---------------------------------------------------------------
-    // useEffect n°1 : appel API (schéma du cours).
-    // Dépendances [partie, theme.id] : il s'exécute au montage, puis quand
-    // on rejoue (partie change) ou si le thème change.
+    // useEffect n°1 : appel API.
     // Sans tableau, chaque setState relancerait l'effet : boucle infinie.
     // ---------------------------------------------------------------
     useEffect(() => {
@@ -63,8 +61,8 @@ export default function JeuScreen({ theme, onTerminer, onQuitter }) {
                 if (data.quizzes.length === 0) throw new Error('Aucune question reçue.');
                 setQuestions(data.quizzes.map(normaliser));
             } catch (err) {
-                // Ajout au schéma du prof : si l'appel a été annulé volontairement
-                // par le nettoyage, ce n'est pas une vraie erreur.
+                // Si l'appel a été annulé volontairement par le nettoyage (le return plus bas),
+                // ce n'est pas une vraie erreur.
                 if (controller.signal.aborted) return;
                 setErreur(err.message);
             } finally {
@@ -77,13 +75,7 @@ export default function JeuScreen({ theme, onTerminer, onQuitter }) {
     }, [partie, theme.id]);
 
     // ---------------------------------------------------------------
-    // useEffect n°2 : le chrono (notion hors cours : setTimeout).
-    // On lance un timer d'1 seconde : quand il se déclenche, on retire 1 à
-    // "temps". À 0, la question est comptée fausse (choix = TEMPS_ECOULE).
-    // Dépendances : l'effet se relance à chaque changement de "temps" (nouveau
-    // timer) et s'arrête dès qu'on répond ou que la partie finit.
-    // Le return annule le timer en cours : sans lui, des timers
-    // s'empileraient (ex. si on répond avant la fin de la seconde).
+    // useEffect n°2 : le chrono
     // ---------------------------------------------------------------
     useEffect(() => {
         // Pas de chrono pendant le chargement, l'erreur, après une réponse ou à la fin.

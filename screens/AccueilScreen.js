@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ScrollView, View, Text, Pressable, StyleSheet } from 'react-native';
 import Bouton from '../components/Bouton';
-import { THEMES } from '../utils/themes';
+import THEMES  from '../utils/themes';
 
 // Page 1 : accueil.
 // Props :

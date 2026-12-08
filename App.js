@@ -5,7 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import AccueilScreen from './screens/AccueilScreen';
 import JeuScreen from './screens/JeuScreen';
 import HistoriqueScreen from './screens/HistoriqueScreen';
-import { THEMES } from './utils/themes';
+import THEMES from './utils/themes';
 
 // Contenu : décide quelle page afficher et garde l'historique
 // (partagé entre l'accueil, le jeu et la page historique).

@@ -10,7 +10,12 @@ import Bouton from './Bouton';
 export default function ModalFin({ visible, score, total, onRejouer, onFermer }) {
     // Message déduit du score (pas de state).
     const ratio = total > 0 ? score / total : 0;
-    const message = ratio >= 0.7 ? 'Bravo !' : ratio >= 0.4 ? 'Pas mal !' : 'Retente ta chance !';
+    let message = 'Retente ta chance !';
+    if (ratio >= 0.7) {
+        message = 'Bravo !';
+    } else if (ratio >= 0.4) {
+        message = 'Pas mal !';
+    }
 
     return (
         <Modal
