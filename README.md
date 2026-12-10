@@ -10,7 +10,7 @@ Quiz API v2 — Jonathan Moreschi (https://quizzapi.jomoreschi.fr/),
 usage non commercial. Aucune clé d'API nécessaire.
 
 ## Installation et lancement
-    git clone <URL-DU-DEPOT>
+    git clone https://github.com/marvalbert51-source/quiz-chrono.git
     cd quiz-chrono
     npm install
     npx expo start
